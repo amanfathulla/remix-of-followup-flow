@@ -11,5 +11,5 @@
 - [ ] Add searchable, incremental conversation history, local text export and mobile thread navigation.
 - [ ] Verify real signed-in history reads, desktop/mobile layouts and history helper tests.
 - [x] Verify the supplied external Supabase URL and publishable key against public auth settings.
-- [ ] Preserve and export all existing records, accounts and storage files; blocked until the old Lovable Cloud backend is active.
-- [ ] Restore and verify the export in the new Supabase project before switching application connections; waiting for the export and secure destination access.
+- [ ] Preserve and export all existing records, accounts and storage files; current Lovable Cloud is healthy, waiting for the owner to download the full database export and storage files through Lovable.
+- [ ] Restore and verify the export in the owner's confirmed Supabase destination before switching application connections; waiting for the export and secure destination access. Do not remove Cloud before verification.
