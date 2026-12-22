@@ -1,0 +1,272 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-violet: var(--violet);
+  --color-violet-foreground: var(--violet-foreground);
+  --color-obsidian: var(--obsidian);
+  --color-obsidian-foreground: var(--obsidian-foreground);
+  --color-crimson: var(--crimson);
+  --color-crimson-foreground: var(--crimson-foreground);
+  --color-prospect: var(--prospect);
+  --color-prospect-foreground: var(--prospect-foreground);
+  --color-converted: var(--converted);
+  --color-converted-foreground: var(--converted-foreground);
+
+  --color-stat-1: var(--stat-1);
+  --color-stat-2: var(--stat-2);
+  --color-stat-3: var(--stat-3);
+  --color-stat-4: var(--stat-4);
+  --color-stat-5: var(--stat-5);
+  --color-stat-6: var(--stat-6);
+  --color-phone-frame: var(--phone-frame);
+  --color-chat-header: var(--chat-header);
+  --color-chat-header-foreground: var(--chat-header-foreground);
+  --color-chat-wallpaper: var(--chat-wallpaper);
+  --color-chat-bubble: var(--chat-bubble);
+  --color-chat-bubble-foreground: var(--chat-bubble-foreground);
+  --color-chat-input: var(--chat-input);
+  --color-chat-meta: var(--chat-meta);
+  --color-chat-avatar: var(--chat-avatar);
+  --color-chat-media: var(--chat-media);
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* App surfaces (ACS CRM light theme) */
+  --background: oklch(0.972 0.005 264);           /* #F5F6FA */
+  --foreground: oklch(0.24 0.03 265);             /* deep navy text */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.03 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.03 265);
+  --primary: oklch(0.51 0.2 25);                  /* crimson action */
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.955 0.008 264);
+  --secondary-foreground: oklch(0.24 0.03 265);
+  --muted: oklch(0.955 0.008 264);
+  --muted-foreground: oklch(0.5 0.02 264);
+  --accent: oklch(0.94 0.02 260);
+  --accent-foreground: oklch(0.24 0.03 265);
+  --destructive: oklch(0.62 0.22 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.92 0.008 260);
+  --input: oklch(0.92 0.008 260);
+  --ring: oklch(0.58 0.2 25);
+  --chart-1: oklch(0.55 0.18 260);
+  --chart-2: oklch(0.68 0.17 155);
+  --chart-3: oklch(0.72 0.18 45);
+  --chart-4: oklch(0.62 0.2 300);
+  --chart-5: oklch(0.66 0.2 20);
+
+  /* Full black sidebar */
+  --sidebar: oklch(0 0 0);
+  --sidebar-foreground: oklch(0.95 0 0);
+  --sidebar-primary: oklch(0.58 0.2 25);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.22 0 0);
+  --sidebar-accent-foreground: oklch(0.99 0 0);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.58 0.2 25);
+
+
+  /* Semantic accent tokens */
+  --brand: oklch(0.51 0.2 25);
+  --brand-foreground: oklch(0.99 0 0);
+  --whatsapp: oklch(0.7 0.17 155);                 /* #22C069-ish */
+  --whatsapp-foreground: oklch(0.99 0 0);
+  --success: oklch(0.7 0.17 155);
+  --success-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.78 0.15 85);                  /* amber */
+  --warning-foreground: oklch(0.24 0.03 265);
+  --info: oklch(0.62 0.14 240);
+  --info-foreground: oklch(0.99 0 0);
+  --violet: oklch(0.6 0.2 300);
+  --violet-foreground: oklch(0.99 0 0);
+  --obsidian: oklch(0.16 0.006 25);
+  --obsidian-foreground: oklch(0.98 0.004 25);
+  --crimson: oklch(0.51 0.2 25);
+  --crimson-foreground: oklch(0.99 0 0);
+  --prospect: var(--obsidian);
+  --prospect-foreground: var(--obsidian-foreground);
+  --converted: var(--crimson);
+  --converted-foreground: var(--crimson-foreground);
+
+  /* Stat card fills (pastel) */
+  --stat-1: oklch(0.94 0.05 260);                  /* blue */
+  --stat-2: oklch(0.94 0.08 155);                  /* green */
+  --stat-3: oklch(0.95 0.08 85);                   /* amber */
+  --stat-4: oklch(0.94 0.08 300);                  /* violet */
+  --stat-5: oklch(0.94 0.06 20);                   /* rose */
+  --stat-6: oklch(0.94 0.06 200);                  /* cyan */
+  --phone-frame: oklch(0.18 0.01 260);
+  --chat-header: oklch(0.42 0.11 174);
+  --chat-header-foreground: oklch(0.99 0 0);
+  --chat-wallpaper: oklch(0.91 0.018 84);
+  --chat-bubble: oklch(0.93 0.09 142);
+  --chat-bubble-foreground: oklch(0.23 0.02 155);
+  --chat-input: oklch(1 0 0);
+  --chat-meta: oklch(0.52 0.015 260);
+  --chat-avatar: oklch(0.75 0.04 174);
+  --chat-media: oklch(0.88 0.04 142);
+}
+
+.dark {
+  --background: oklch(0.15 0.02 265);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.2 0.03 265);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.2 0.03 265);
+  --popover-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.67 0.19 25);
+  --primary-foreground: oklch(0.12 0.01 25);
+  --secondary: oklch(0.25 0.03 265);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.25 0.03 265);
+  --muted-foreground: oklch(0.7 0.02 265);
+  --accent: oklch(0.25 0.03 265);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.7 0.19 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.67 0.19 25);
+  --chart-1: oklch(0.55 0.24 260);
+  --chart-2: oklch(0.7 0.17 155);
+  --chart-3: oklch(0.72 0.18 45);
+  --chart-4: oklch(0.62 0.22 300);
+  --chart-5: oklch(0.66 0.22 20);
+  --sidebar: oklch(0 0 0);
+  --sidebar-foreground: oklch(0.95 0 0);
+  --sidebar-primary: oklch(0.67 0.19 25);
+
+  --sidebar-accent: oklch(0.22 0 0);
+  --sidebar-accent: oklch(0.28 0.04 265);
+  --sidebar-accent-foreground: oklch(0.98 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.67 0.19 25);
+  --obsidian: oklch(0.1 0.004 25);
+  --obsidian-foreground: oklch(0.98 0.004 25);
+  --crimson: oklch(0.64 0.2 25);
+  --crimson-foreground: oklch(0.99 0 0);
+  --prospect: var(--obsidian);
+  --prospect-foreground: var(--obsidian-foreground);
+  --converted: var(--crimson);
+  --converted-foreground: var(--crimson-foreground);
+  --phone-frame: oklch(0.08 0.01 260);
+  --chat-header: oklch(0.35 0.09 174);
+  --chat-header-foreground: oklch(0.99 0 0);
+  --chat-wallpaper: oklch(0.22 0.015 84);
+  --chat-bubble: oklch(0.36 0.08 145);
+  --chat-bubble-foreground: oklch(0.97 0 0);
+  --chat-input: oklch(0.28 0.015 260);
+  --chat-meta: oklch(0.7 0.01 260);
+  --chat-avatar: oklch(0.5 0.05 174);
+  --chat-media: oklch(0.3 0.04 145);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+@utility blast-stat-wheel {
+  background: conic-gradient(
+    var(--color-info) 0deg 60deg,
+    var(--color-success) 60deg 120deg,
+    var(--color-warning) 120deg 180deg,
+    var(--color-destructive) 180deg 240deg,
+    var(--color-violet) 240deg 300deg,
+    var(--color-whatsapp) 300deg 360deg
+  );
+}
+
+@utility page-heading {
+  position: relative;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 1.25rem;
+
+  &::after {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 4.5rem;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--color-crimson);
+    content: "";
+  }
+}
+
+@utility obsidian-crimson-band {
+  background: linear-gradient(105deg, var(--color-obsidian) 0 72%, var(--color-crimson) 72% 100%);
+  color: var(--color-obsidian-foreground);
+}
