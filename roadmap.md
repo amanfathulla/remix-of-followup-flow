@@ -11,6 +11,7 @@
 - [ ] Add searchable, incremental conversation history, local text export and mobile thread navigation.
 - [ ] Verify real signed-in history reads, desktop/mobile layouts and history helper tests.
 - [x] Verify the supplied external Supabase URL and publishable key against public auth settings.
-- [ ] Preserve all existing records, accounts and storage files; owner has downloaded the database export, but Storage downloads are not yet complete.
+- [ ] Full record/account/Storage migration is on hold: owner now requests schema-only setup and states application data is empty. The existing export is downloaded; Storage downloads are incomplete.
 - [x] Provide Windows PostgreSQL setup and a read-only archive inspection step before preparing destination-specific restore instructions.
-- [ ] Restore and verify the export in the owner's confirmed Supabase destination before switching application connections; owner confirmed the destination has no application data to retain. Restore must be run by the owner or a developer with destination database access; waiting for restore and verification. Do not remove Cloud before verification.
+- [x] Prepare schema-only SQL from the live catalog: 13 tables, 16 functions, constraints, indexes, 26 RLS policies and 14 table triggers; validate PostgreSQL syntax and deliver the SQL file without copying records or secrets.
+- [ ] Apply the delivered schema-only SQL to the owner's confirmed empty Supabase destination and verify it; no destination connection is available to the agent, so application requires the owner's SQL Editor or developer access. App connection, sign-in setup and Storage remain unchanged until destination verification. Do not remove Cloud before verification.
