@@ -12,4 +12,5 @@
 - [ ] Verify real signed-in history reads, desktop/mobile layouts and history helper tests.
 - [x] Verify the supplied external Supabase URL and publishable key against public auth settings.
 - [ ] Preserve all existing records, accounts and storage files; owner has downloaded the database export, but Storage downloads are not yet complete.
+- [x] Provide Windows PostgreSQL setup and a read-only archive inspection step before preparing destination-specific restore instructions.
 - [ ] Restore and verify the export in the owner's confirmed Supabase destination before switching application connections; owner confirmed the destination has no application data to retain. Restore must be run by the owner or a developer with destination database access; waiting for restore and verification. Do not remove Cloud before verification.
