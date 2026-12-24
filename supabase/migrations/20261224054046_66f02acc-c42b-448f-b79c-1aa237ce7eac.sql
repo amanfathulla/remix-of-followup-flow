@@ -1,0 +1,14 @@
+REVOKE ALL ON FUNCTION public.assign_lead_sender() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.assign_lead_sender() TO service_role;
+REVOKE ALL ON FUNCTION public.bump_sender_count() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.bump_sender_count() TO service_role;
+REVOKE ALL ON FUNCTION public.sync_step_delete() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.sync_step_delete() TO service_role;
+REVOKE ALL ON FUNCTION public.sync_step_insert() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.sync_step_insert() TO service_role;
+REVOKE ALL ON FUNCTION public.sync_step_update() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.sync_step_update() TO service_role;
+REVOKE ALL ON FUNCTION public.has_role(uuid,public.app_role) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.has_role(uuid,public.app_role) TO authenticated, service_role;
+REVOKE ALL ON FUNCTION public.is_staff_or_admin(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.is_staff_or_admin(uuid) TO authenticated, service_role;
