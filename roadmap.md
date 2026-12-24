@@ -11,7 +11,8 @@
 - [ ] Add searchable, incremental conversation history, local text export and mobile thread navigation.
 - [ ] Verify real signed-in history reads, desktop/mobile layouts and history helper tests.
 - [x] Verify the supplied external Supabase URL and publishable key against public auth settings.
-- [ ] Full record/account/Storage migration is on hold: owner now requests schema-only setup and states application data is empty. The existing export is downloaded; Storage downloads are incomplete.
+- [x] Complete the requested database-only scope: install the schema in the owner's Supabase without copying lead records, accounts or Storage files; preserve existing reviews, settings and role rows.
 - [x] Provide Windows PostgreSQL setup and a read-only archive inspection step before preparing destination-specific restore instructions.
 - [x] Prepare schema-only SQL from the live catalog: 13 tables, 16 functions, constraints, indexes, 26 RLS policies and 14 table triggers; validate PostgreSQL syntax and deliver the SQL file without copying records or secrets.
-- [ ] Apply the delivered schema-only SQL to the owner's confirmed empty Supabase destination and verify it; no destination connection is available to the agent, so application requires the owner's SQL Editor or developer access. App connection, sign-in setup and Storage remain unchanged until destination verification. Do not remove Cloud before verification.
+- [x] Apply and verify the schema in the owner's external Supabase: add the staff role, install 12 missing tables, 16 functions, 24 policies, 14 triggers and supporting indexes; keep existing user_roles and unrelated tables intact. The app connection now points to the external Supabase and public auth forms render correctly.
+- [ ] Owner to verify signed-in Dashboard and Live Chat using the existing admin account; the agent has no sign-in credentials and has only verified the public auth forms.
